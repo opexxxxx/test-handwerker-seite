@@ -1,0 +1,71 @@
+.client-strip {
+  overflow: hidden;
+  padding: 22px 0 19px;
+  background: #fffaf2;
+  border-bottom: 1px solid var(--line);
+}
+
+.client-strip > p {
+  margin: 0 0 17px;
+  color: var(--rust);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.client-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.client-track {
+  display: flex;
+  width: max-content;
+  animation: client-scroll 36s linear infinite;
+}
+
+.client-track:hover { animation-play-state: paused; }
+
+.client-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(52px, 7vw, 110px);
+  padding-right: clamp(52px, 7vw, 110px);
+}
+
+.client-group span {
+  color: #4f4037;
+  font: 500 clamp(17px, 1.7vw, 24px) "Playfair Display", serif;
+  letter-spacing: -.3px;
+  white-space: nowrap;
+}
+
+.client-group span:nth-child(even) {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(13px, 1.25vw, 18px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@keyframes client-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 600px) {
+  .client-strip { padding: 30px 0 27px; }
+  .client-group { gap: 48px; padding-right: 48px; }
+  .client-track { animation-duration: 28s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-track { animation: none; }
+  .client-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
